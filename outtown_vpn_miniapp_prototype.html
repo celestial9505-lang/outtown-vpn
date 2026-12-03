@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#071321">
+<title>OutTown VPN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#071321;--panel:#102238;--panel2:#142b43;--blue:#36b5ff;--muted:#a8bed0;--white:#f4f9ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#123b5b 0,#091a2b 45%,#050d17 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-15px;color:#d9f3ff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #78cfff}
+@keyframes fall{to{transform:translateY(110vh) translateX(25px) rotate(180deg)}}
+.app{position:relative;z-index:2;max-width:560px;margin:auto;padding:22px 18px 100px}
+header{text-align:center;padding:20px 0 24px}
+.logo{width:88px;height:88px;margin:0 auto 13px;border:3px solid var(--blue);border-radius:26px;display:grid;place-items:center;color:var(--blue);font-size:30px;font-weight:900;letter-spacing:-2px;box-shadow:0 0 25px #168ed855,inset 0 0 20px #168ed822}
+h1{font-size:28px;margin:8px 0 5px;letter-spacing:.3px}
+.sub{color:var(--muted);font-size:14px}
+.card{background:linear-gradient(145deg,#142c43ee,#0c1d30f2);border:1px solid #2b5877;border-radius:22px;padding:21px;margin:14px 0;box-shadow:0 12px 30px #0005}
+.card h2{margin:0 0 8px;font-size:20px}
+.card p{color:var(--muted);line-height:1.5;margin:6px 0 15px}
+.primary,.secondary{width:100%;border:0;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:750;cursor:pointer}
+.primary{background:linear-gradient(90deg,#168ee8,#39bdff);color:#031321;box-shadow:0 6px 18px #149be755}
+.secondary{background:#18344d;color:#dff4ff;border:1px solid #35617e}
+.price{font-size:30px;font-weight:850;color:#65caff;margin:5px 0}
+.small{font-size:12px;color:#9eb4c6}
+.page{display:none}.page.active{display:block}
+.back{background:none;border:0;color:#75caff;font-size:15px;padding:8px 0 16px;cursor:pointer}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#081522f2;backdrop-filter:blur(14px);border-top:1px solid #24445e;display:flex;justify-content:center;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+.nav button{flex:1;max-width:180px;background:none;border:0;color:#9bb2c5;font-size:12px;padding:7px 3px;cursor:pointer}
+.nav button span{display:block;font-size:20px;margin-bottom:3px}
+.nav button.selected{color:var(--blue)}
+.server{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #28465e;color:#eaf7ff}
+.server em{font-style:normal;color:#91a9bc;font-size:12px}
+.notice{border:1px solid #38627c;background:#102b42;border-radius:14px;padding:13px;color:#b9d5e8;font-size:13px;line-height:1.5}
+.profile-line{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #28465e;color:var(--muted)}
+.profile-line strong{color:var(--white)}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<main class="app">
+<section id="home" class="page active">
+<header>
+<div class="logo">OUT</div>
+<h1>OutTown VPN</h1>
+<div class="sub">Твоя связь без границ</div>
+</header>
+<div class="card">
+<h2>Связь и новости</h2>
+<p>Новости проекта, информация о запуске VPN и связь с разработчиком.</p>
+<button class="secondary" onclick="showPage('contact')">Открыть раздел</button>
+</div>
+<div class="card">
+<h2>Предзаказ VPN</h2>
+<div class="price">129 ₽</div>
+<p>Первый месяц по цене предзаказа. После запуска подписка активируется. Далее — 179 ₽ в месяц.</p>
+<button class="primary" onclick="showPage('buy')">Предзаказать</button>
+<div class="small" style="margin-top:10px">Демонстрационный интерфейс — платежи пока не подключены.</div>
+</div>
+<div class="notice">Серверы находятся в подготовке. Список стран пока предварительный.</div>
+</section>
+
+<section id="contact" class="page">
+<button class="back" onclick="showPage('home')">← На главную</button>
+<div class="card">
+<h2>Связь и новости</h2>
+<p>Здесь будут новости о запуске OutTown VPN и контакты поддержки.</p>
+<button class="secondary" onclick="alert('Добавь сюда ссылку на свой Telegram-канал или контакт разработчика после публикации.')">Открыть новости</button>
+</div>
+<div class="notice">Ссылка на канал и контакт разработчика будут добавлены перед запуском.</div>
+</section>
+
+<section id="buy" class="page">
+<button class="back" onclick="showPage('home')">← На главную</button>
+<div class="card">
+<h2>Предзаказ OutTown VPN</h2>
+<div class="price">129 ₽</div>
+<p>Первый месяц по цене предзаказа. После официального запуска подписка активируется. Последующее продление — 179 ₽ в месяц.</p>
+<button class="primary" onclick="demoPayment()">Оплатить в Telegram Stars</button>
+<p class="small">Оплата пока не подключена. Кнопка демонстрационная.</p>
+</div>
+<div class="notice">Не вводи данные банковской карты в Mini App. Для цифровой услуги оплата будет подключаться через Telegram Stars после настройки бота и серверной части.</div>
+</section>
+
+<section id="servers" class="page">
+<button class="back" onclick="showPage('home')">← На главную</button>
+<div class="card">
+<h2>Планируемые серверы</h2>
+<p>Эти направления рассматриваются для запуска. Они ещё не означают, что серверы доступны.</p>
+<div class="server">🇩🇪 Германия <em>Планируется</em></div>
+<div class="server">🇳🇱 Нидерланды <em>Планируется</em></div>
+<div class="server">🇵🇱 Польша <em>Планируется</em></div>
+<div class="server">🇫🇷 Франция <em>Планируется</em></div>
+<div class="server">🇬🇧 Великобритания <em>Планируется</em></div>
+<div class="server">🇺🇸 США <em>Планируется</em></div>
+<div class="server">🇹🇷 Турция <em>Планируется</em></div>
+<div class="server">🇯🇵 Япония <em>Планируется</em></div>
+</div>
+</section>
+
+<section id="profile" class="page">
+<button class="back" onclick="showPage('home')">← На главную</button>
+<div class="card">
+<h2>Профиль</h2>
+<div class="profile-line"><span>Пользователь</span><strong id="user-name">Гость</strong></div>
+<div class="profile-line"><span>Статус подписки</span><strong>Не активна</strong></div>
+<div class="profile-line"><span>Тариф</span><strong>129 ₽ / 179 ₽</strong></div>
+<p class="small">Данные профиля появятся после подключения backend и авторизации через Telegram.</p>
+</div>
+</section>
+</main>
+<nav class="nav">
+<button class="selected" onclick="showPage('home',this)"><span>⌂</span>Главная</button>
+<button onclick="showPage('servers',this)"><span>◎</span>Серверы</button>
+<button onclick="showPage('profile',this)"><span>♙</span>Профиль</button>
+</nav>
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ if(btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected')}
+ else if(id==='home'){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('selected'));document.querySelector('.nav button').classList.add('selected')}
+ window.scrollTo(0,0);
+}
+function demoPayment(){alert('Демо: Telegram Stars ещё не подключены. Для реальной оплаты потребуется бот и backend.');}
+(function(){
+ const box=document.getElementById('snow');
+ for(let i=0;i<34;i++){const f=document.createElement('span');f.className='flake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';box.appendChild(f)}
+ const tg=window.Telegram?.WebApp;
+ if(tg){tg.ready();tg.expand();if(tg.initDataUnsafe?.user){const u=tg.initDataUnsafe.user;document.getElementById('user-name').textContent=u.first_name||'Пользователь'}}
+})();
+</script>
+</body>
+</html>
